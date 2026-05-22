@@ -4,7 +4,7 @@ export default function Hero() {
   const { t } = useApp()
   return (
     <section className="hero hero-fullscreen" id="hero">
-      <div className="hero-bg" style={{ backgroundImage: "url('/institut_facade.webp')" }} />
+      <div className="hero-bg" style={{ backgroundImage: "url('/vendome_facade.jpg')" }} />
       <div className="hero-overlay" />
       <div className="hero-content">
         <h1>
