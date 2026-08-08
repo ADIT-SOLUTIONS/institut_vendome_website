@@ -30,7 +30,7 @@ const DICT = {
     ftr_svc2: 'Soins visage Guinot',
     ftr_svc3: 'SPA & massages',
     ftr_svc4: 'Onglerie',
-    ftr_svc5: 'Épilation & photodépilation',
+    ftr_svc5: 'Épilation & épilation laser',
     ftr_svc6: 'Solarium climatisé',
     // Tweaks
     tweaks_title: 'Palette',
@@ -203,7 +203,7 @@ const DICT = {
     ftr_svc2: 'Guinot gezichtsbehandelingen',
     ftr_svc3: 'SPA & massages',
     ftr_svc4: 'Nagelstudio',
-    ftr_svc5: 'Ontharing & photodepilatie',
+    ftr_svc5: 'Ontharing & laserontharing',
     ftr_svc6: 'Geklimatiseerde zonnebank',
     // Tweaks
     tweaks_title: 'Palet',

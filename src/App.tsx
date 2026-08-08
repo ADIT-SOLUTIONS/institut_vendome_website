@@ -21,7 +21,7 @@ import ContactPage from './pages/ContactPage'
 import MentionsLegalesPage from './pages/MentionsLegalesPage'
 
 const HOME_SEO = {
-  fr: { title: 'Institut Vendôme — Coiffure, SPA & Soins Guinot · Comines', description: 'Institut multi-services à Comines : coiffure, soins visage Guinot, SPA avec champagne, onglerie, photodépilation, parfumerie. Ouvert mar–sam. Frontière France-Belgique.' },
+  fr: { title: 'Institut Vendôme — Coiffure, SPA & Soins Guinot · Comines', description: 'Institut multi-services à Comines : coiffure, soins visage Guinot, SPA avec champagne, onglerie, épilation laser, parfumerie. Ouvert mar–sam. Frontière France-Belgique.' },
   nl: { title: 'Institut Vendôme — Kapsalon, SPA & Guinot-behandelingen · Komen', description: 'Multi-service instituut in Komen: kapsalon, Guinot gezichtsbehandelingen, SPA met champagne, nagelstudio, ontharing, parfumerie. Open di–za.' },
 }
 

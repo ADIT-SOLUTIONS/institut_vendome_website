@@ -174,7 +174,7 @@ const CATEGORIES_FR: TarifCategory[] = [
   {
     id: 'photodepilation',
     filter: 'epilation',
-    title: 'Photodépilation',
+    title: 'Épilation laser',
     summary: '10 à 15 séances · 1 par mois',
     items: [
       { kind: 'subhead', text: 'Femmes' },
@@ -473,7 +473,7 @@ const CATEGORIES_NL: TarifCategory[] = [
   {
     id: 'photodepilation',
     filter: 'epilation',
-    title: 'Photodepilatie',
+    title: 'Laserontharing',
     summary: '10 tot 15 sessies · 1 per maand',
     items: [
       { kind: 'subhead', text: 'Vrouwen' },
@@ -622,7 +622,7 @@ const TOC_ITEMS_FR = [
   { id: 'maquillage', label: 'Maquillage' },
   { id: 'epilation', label: 'Épilation cire / fil' },
   { id: 'teintures', label: 'Teintures cils & sourcils' },
-  { id: 'photodepilation', label: 'Photodépilation' },
+  { id: 'photodepilation', label: 'Épilation laser' },
   { id: 'bronzage', label: 'Solarium & autobronzants' },
   { id: 'visage', label: 'Soins visage Guinot' },
   { id: 'massages', label: 'Massages' },
@@ -641,7 +641,7 @@ const TOC_ITEMS_NL = [
   { id: 'maquillage', label: 'Make-up' },
   { id: 'epilation', label: 'Ontharing wax / draad' },
   { id: 'teintures', label: 'Wimpers & wenkbrauwen verven' },
-  { id: 'photodepilation', label: 'Photodepilatie' },
+  { id: 'photodepilation', label: 'Laserontharing' },
   { id: 'bronzage', label: 'Zonnebank & zelfbruiners' },
   { id: 'visage', label: 'Guinot gezichtsbehandelingen' },
   { id: 'massages', label: 'Massages' },
