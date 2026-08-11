@@ -17,6 +17,17 @@ export type TarifCategory = {
 
 const CATEGORIES_FR: TarifCategory[] = [
   {
+    id: 'rajeunissement-peau',
+    filter: 'rajeunissement',
+    title: 'Rajeunissement de la peau',
+    titleScript: 'acide hyaluronique',
+    summary: 'Non invasif · 79 € la séance',
+    desc: "Un soin non invasif à l'acide hyaluronique associé à la technologie Evolve by Asirox : il hydrate en profondeur, repulpe et lisse visiblement la peau. Visage, cou & décolleté, pour femmes et hommes. Résultats variables selon les personnes.",
+    items: [
+      { kind: 'row', name: 'La séance — visage', price: '79 €', featured: true },
+    ],
+  },
+  {
     id: 'coiffure-dame',
     filter: 'coiffure',
     title: 'Coiffure',
@@ -316,6 +327,17 @@ const CATEGORIES_FR: TarifCategory[] = [
 
 const CATEGORIES_NL: TarifCategory[] = [
   {
+    id: 'rajeunissement-peau',
+    filter: 'rajeunissement',
+    title: 'Huidverjonging',
+    titleScript: 'hyaluronzuur',
+    summary: 'Niet-invasief · 79 € per sessie',
+    desc: "Een niet-invasieve behandeling met hyaluronzuur in combinatie met de Evolve by Asirox-technologie: hydrateert diep, verstevigt en verzacht zichtbaar de huid. Gezicht, hals & decolleté, voor vrouwen en mannen. Resultaten variëren per persoon.",
+    items: [
+      { kind: 'row', name: 'De sessie — gezicht', price: '79 €', featured: true },
+    ],
+  },
+  {
     id: 'coiffure-dame',
     filter: 'coiffure',
     title: 'Kapsalon',
@@ -614,6 +636,7 @@ const CATEGORIES_NL: TarifCategory[] = [
 ]
 
 const TOC_ITEMS_FR = [
+  { id: 'rajeunissement-peau', label: 'Rajeunissement — acide hyaluronique' },
   { id: 'coiffure-dame', label: 'Coiffure dame' },
   { id: 'coiffure-homme', label: 'Coiffure homme' },
   { id: 'enfants', label: 'Petit prince & princesse' },
@@ -633,6 +656,7 @@ const TOC_ITEMS_FR = [
 ]
 
 const TOC_ITEMS_NL = [
+  { id: 'rajeunissement-peau', label: 'Huidverjonging — hyaluronzuur' },
   { id: 'coiffure-dame', label: 'Kapsalon dames' },
   { id: 'coiffure-homme', label: 'Kapsalon heren' },
   { id: 'enfants', label: 'Klein prinsje & prinsesje' },
@@ -653,6 +677,7 @@ const TOC_ITEMS_NL = [
 
 const FILTERS_FR = [
   { key: 'all', label: 'Tout' },
+  { key: 'rajeunissement', label: 'Rajeunissement' },
   { key: 'coiffure', label: 'Coiffure' },
   { key: 'visage', label: 'Soins visage' },
   { key: 'onglerie', label: 'Onglerie' },
@@ -665,6 +690,7 @@ const FILTERS_FR = [
 
 const FILTERS_NL = [
   { key: 'all', label: 'Alles' },
+  { key: 'rajeunissement', label: 'Huidverjonging' },
   { key: 'coiffure', label: 'Kapsalon' },
   { key: 'visage', label: 'Gezichtsbehandelingen' },
   { key: 'onglerie', label: 'Nagelstudio' },

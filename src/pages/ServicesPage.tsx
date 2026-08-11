@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import Dock from '../components/Dock'
 
 const IMAGES: Record<string, string> = {
+  rajeunissement: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80',
   coiffure: '/salon.png',
   'soins-visage': 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
   spa: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80',
@@ -19,6 +20,7 @@ type Service = { slug: string; filter: string; label: string; title: string; scr
 
 const SERVICES: Record<Lang, Service[]> = {
   fr: [
+    { slug: 'rajeunissement', filter: 'rajeunissement', label: 'Nouveau', title: 'Rajeunissement', script: "à l'acide hyaluronique", desc: "Soin non invasif à l'acide hyaluronique (technologie Evolve by Asirox) : hydrate en profondeur, repulpe et lisse la peau. Visage, cou & décolleté, femmes et hommes. Résultats visibles dès les premières séances.", price: 'Dès 79 €', tone: 'dark', wide: true },
     { slug: 'coiffure', filter: 'coiffure', label: 'Coiffure', title: 'Coiffure', script: 'dame, homme, enfant', desc: "Brushing, coloration, balayage, ombré, mèches, chignon mariage, extensions à chaud. Et la gamme « petit prince & princesse » jusqu'à 10 ans.", price: 'Dès 5 € (frange) — 169 € (lissage brésilien)', tone: 'warm' },
     { slug: 'soins-visage', filter: 'visage', label: 'Visage', title: 'Soins visage', script: 'la signature Guinot', desc: "Hydraclean, Hydradermie Jeunesse, Hydradermie Lift, Âge Summum, Eye Logic, Dermapen. Diagnostic de peau offert.", price: 'De 49 € à 139 €', tone: 'cool' },
     { slug: 'spa', filter: 'spa', label: 'SPA', title: 'SPA & massages', script: 'avec champagne & tapas', desc: "Sauna, hammam, jacuzzi. Forfaits Détente, Relax, Évasion. Tous déclinables en duo. Massages corps, dos, jambes, futures mamans.", price: 'De 35 € à 195 €', tone: '' },
@@ -29,6 +31,7 @@ const SERVICES: Record<Lang, Service[]> = {
     { slug: 'enfants', filter: 'enfants', label: 'Petit prince & princesse', title: 'Pour les enfants', script: "jusqu'à 10 ans", desc: "Coiffure fille & garçon, soin visage 30 min, massage corps, vernis. Et le « duo maman ou papa » : massage corps en duo, 30 min.", price: 'De 3 € à 55 €', tone: 'cool', wide: true },
   ],
   nl: [
+    { slug: 'rajeunissement', filter: 'rajeunissement', label: 'Nieuw', title: 'Huidverjonging', script: 'met hyaluronzuur', desc: "Niet-invasieve behandeling met hyaluronzuur (Evolve by Asirox-technologie): hydrateert diep, verstevigt en verzacht de huid. Gezicht, hals & decolleté, vrouwen en mannen. Zichtbare resultaten vanaf de eerste sessies.", price: 'Vanaf 79 €', tone: 'dark', wide: true },
     { slug: 'coiffure', filter: 'coiffure', label: 'Kapsalon', title: 'Kapsalon', script: 'dames, heren, kinderen', desc: "Brushing, kleuring, balayage, ombré, mèches, bruidschapskapsel, warmte-extensions. En de « klein prinsje & prinsesje » reeks tot 10 jaar.", price: 'Vanaf 5 € (pony) — 169 € (Braziliaanse uitgroei)', tone: 'warm' },
     { slug: 'soins-visage', filter: 'visage', label: 'Gezicht', title: 'Gezichtsbehandelingen', script: 'de Guinot-handtekening', desc: "Hydraclean, Hydradermie Jeunesse, Hydradermie Lift, Âge Summum, Eye Logic, Dermapen. Gratis huiddiagnose aangeboden.", price: 'Van 49 € tot 139 €', tone: 'cool' },
     { slug: 'spa', filter: 'spa', label: 'SPA', title: 'SPA & massages', script: 'met champagne & tapas', desc: "Sauna, hammam, jacuzzi. Pakketten Ontspanning, Relax, Ontvluchting. Allemaal beschikbaar als duo. Lichaamsmassage, rug, benen, aanstaande moeders.", price: 'Van 35 € tot 195 €', tone: '' },
