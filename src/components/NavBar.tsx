@@ -37,6 +37,9 @@ export default function NavBar({ activePage }: NavBarProps) {
           <a href={`/${lang}/tarifs`} className={activePage === 'tarifs' ? 'active' : ''} onClick={close}>
             {t('nav_tarifs')}
           </a>
+          <a href={`/${lang}/parfumerie`} className={activePage === 'parfumerie' ? 'active' : ''} onClick={close}>
+            {t('nav_parfumerie')}
+          </a>
           <a href={`/${lang}/contact`} className={activePage === 'contact' ? 'active' : ''} onClick={close}>
             {t('nav_contact')}
           </a>

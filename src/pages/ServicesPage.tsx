@@ -13,10 +13,11 @@ const IMAGES: Record<string, string> = {
   epilation: 'https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=800&q=80',
   maquillage: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
   solarium: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80',
+  parfumerie: '/images/parfumerie/coffrets.webp',
   enfants: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80',
 }
 
-type Service = { slug: string; filter: string; label: string; title: string; script: string; desc: string; price: string; tone: string; wide?: boolean }
+type Service = { slug: string; filter: string; label: string; title: string; script?: string; desc: string; price: string; tone: string; wide?: boolean; page?: string }
 
 const SERVICES: Record<Lang, Service[]> = {
   fr: [
@@ -28,6 +29,7 @@ const SERVICES: Record<Lang, Service[]> = {
     { slug: 'epilation', filter: 'epilation', label: 'Épilation', title: 'Épilation', script: 'cire, fil, épilation laser', desc: "Épilations à la cire, au fil, teintures cils & sourcils. Épilation laser femmes ET hommes : 10 séances + 1 gratuite.", price: 'De 9 € à 149 €', tone: 'cool' },
     { slug: 'maquillage', filter: 'maquillage', label: 'Maquillage', title: 'Maquillage', script: 'classique & permanent', desc: "Maquillage du jour, soirée, cours. Maquillage permanent longue durée (5 à 10 ans, retouche incluse) : sourcils, eye-liner, lèvres.", price: 'De 25 € à 399 €', tone: 'dark' },
     { slug: 'solarium', filter: 'solarium', label: 'Solarium', title: 'Solarium', script: 'climatisé', desc: "Séances 10 ou 20 minutes. Forfait 10 + 2 séances offertes. Et nos autobronzants visage, décolleté, jambes.", price: 'De 4 € à 69 €', tone: 'warm' },
+    { slug: 'parfumerie', filter: 'parfumerie', page: 'parfumerie', label: 'Parfumerie', title: 'Parfumerie', desc: "Des parfums et des coffrets à découvrir à l'institut.", price: 'Marques et parfums', tone: '' },
     { slug: 'enfants', filter: 'enfants', label: 'Petit prince & princesse', title: 'Pour les enfants', script: "jusqu'à 10 ans", desc: "Coiffure fille & garçon, soin visage 30 min, massage corps, vernis. Et le « duo maman ou papa » : massage corps en duo, 30 min.", price: 'De 3 € à 55 €', tone: 'cool', wide: true },
   ],
   nl: [
@@ -39,6 +41,7 @@ const SERVICES: Record<Lang, Service[]> = {
     { slug: 'epilation', filter: 'epilation', label: 'Ontharing', title: 'Ontharing', script: 'wax, draad, laserontharing', desc: "Ontharing met wax, draad, wimper- & wenkbrauwverven. Laserontharing vrouwen EN mannen: 10 sessies + 1 gratis.", price: 'Van 9 € tot 149 €', tone: 'cool' },
     { slug: 'maquillage', filter: 'maquillage', label: 'Make-up', title: 'Make-up', script: 'klassiek & permanent', desc: "Dagelijkse make-up, avond, cursus. Permanente make-up lange duur (5 tot 10 jaar, retouche inbegrepen): wenkbrauwen, eye-liner, lippen.", price: 'Van 25 € tot 399 €', tone: 'dark' },
     { slug: 'solarium', filter: 'solarium', label: 'Zonnebank', title: 'Zonnebank', script: 'geklimatiseerd', desc: "Sessies van 10 of 20 minuten. Pakket 10 + 2 sessies gratis. En onze zelfbruinende producten voor gezicht, decolleté, benen.", price: 'Van 4 € tot 69 €', tone: 'warm' },
+    { slug: 'parfumerie', filter: 'parfumerie', page: 'parfumerie', label: 'Parfumerie', title: 'Parfumerie', desc: "Parfums en geschenksets om te ontdekken in het instituut.", price: 'Merken en parfums', tone: '' },
     { slug: 'enfants', filter: 'enfants', label: 'Klein prinsje & prinsesje', title: 'Voor de kinderen', script: "tot 10 jaar", desc: "Kapsalon meisjes & jongens, gezichtsbehandeling 30 min, lichaamsmassage, lak. En het « duo met mama of papa »: lichaamsmassage in duo, 30 min.", price: 'Van 3 € tot 55 €', tone: 'cool', wide: true },
   ],
 }
@@ -77,7 +80,7 @@ export default function ServicesPage() {
               <a
                 key={s.slug}
                 className={`hub-card${s.wide ? ' span-2' : ''}`}
-                href={`/${lang}/tarifs?filtre=${s.filter}`}
+                href={s.page ? `/${lang}/${s.page}` : `/${lang}/tarifs?filtre=${s.filter}`}
               >
                 <div className="atmo has-photo" data-tone={s.tone || undefined} style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('${IMAGES[s.slug]}')` }} />
                 <div className="body">
@@ -85,7 +88,7 @@ export default function ServicesPage() {
                     <span className="num">{s.label}</span>
                   </div>
                   <div>
-                    <h3>{s.title}<span className="script">{s.script}</span></h3>
+                    <h3>{s.title}{s.script && <span className="script">{s.script}</span>}</h3>
                     <p>{s.desc}</p>
                     <div className="meta">
                       <span>{s.price}</span>

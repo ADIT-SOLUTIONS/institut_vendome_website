@@ -60,6 +60,25 @@
   </url>
 
   <url>
+    <loc>https://institut-vendome.be/fr/parfumerie</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://institut-vendome.be/fr/parfumerie"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://institut-vendome.be/nl/parfumerie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-vendome.be/fr/parfumerie"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://institut-vendome.be/nl/parfumerie</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://institut-vendome.be/fr/parfumerie"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://institut-vendome.be/nl/parfumerie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-vendome.be/fr/parfumerie"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://institut-vendome.be/fr/contact</loc>
     <xhtml:link rel="alternate" hreflang="fr-BE" href="https://institut-vendome.be/fr/contact"/>
     <xhtml:link rel="alternate" hreflang="nl-BE" href="https://institut-vendome.be/nl/contact"/>

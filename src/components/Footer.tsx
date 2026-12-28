@@ -17,6 +17,7 @@ export default function Footer() {
           <ul>
             <li><a href={`/${lang}/#services`}>{t('nav_services')}</a></li>
             <li><a href={`/${lang}/#booking`}>{t('nav_tarifs')}</a></li>
+            <li><a href={`/${lang}/parfumerie`}>{t('nav_parfumerie')}</a></li>
             <li><a href={`/${lang}/#visit`}>{t('nav_contact')}</a></li>
           </ul>
         </div>

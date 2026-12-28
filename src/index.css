@@ -1612,3 +1612,51 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 @media (max-width: 880px) { .visit-inner { grid-template-columns: 1fr; } }
+
+/* ===== Parfumerie page ===== */
+/* .container already pads: avoid double side padding so the hero aligns with the sections */
+.page-hero:has(.parf-hero) { padding-left: 0; padding-right: 0; }
+.parf-hero { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; align-items: center; }
+/* The single word "Parfumerie" must fit its column and a 375px screen */
+.page-hero .parf-hero h1 { font-size: clamp(44px, 6vw, 72px); }
+.parf-hero-img { width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.parf-section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.parf-section:last-child { border-bottom: none; }
+.parf-section .section-title { margin: 0 0 32px; font-size: clamp(32px, 4vw, 48px); }
+.parf-products {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.parf-products figure { margin: 0; }
+.parf-products img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.parf-img-alien-pulp { object-position: 24% center; }
+.parf-img-idole-peach-n-roses { object-position: center; }
+.parf-img-la-nuit-tresor { object-position: center 55%; }
+.parf-products figcaption { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; }
+.parf-name { font-size: 18px; font-weight: 600; }
+.parf-brands {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px;
+}
+.parf-brands li { padding: 18px 0; border-top: 1px solid var(--line-strong); font-size: 18px; font-weight: 500; }
+.parf-brands small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.parf-address { font-style: normal; color: var(--ink); margin: 16px 0 28px; }
+.parf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 880px) {
+  .parf-hero { grid-template-columns: 1fr; gap: 32px; }
+  .parf-brands { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .parf-section { padding: 48px 0; }
+  .parf-products { grid-template-columns: 1fr; gap: 32px; }
+  .parf-brands { grid-template-columns: 1fr 1fr; }
+  .parf-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* Five nav links: tighten the bar just above the burger breakpoint */
+@media (min-width: 981px) and (max-width: 1140px) {
+  .nav-inner { gap: 16px; }
+  .nav-links { gap: 16px; letter-spacing: 0.02em; }
+  .nav-cta { padding: 10px 12px; letter-spacing: 0.06em; }
+}
+.nav-cta { white-space: nowrap; }

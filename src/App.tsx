@@ -17,6 +17,7 @@ import Reviews from './components/sections/Reviews'
 import Visit from './components/sections/Visit'
 import ServicesPage from './pages/ServicesPage'
 import TarifsPage from './pages/TarifsPage'
+import ParfumeriePage from './pages/ParfumeriePage'
 import ContactPage from './pages/ContactPage'
 import MentionsLegalesPage from './pages/MentionsLegalesPage'
 
@@ -103,6 +104,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="tarifs" element={<TarifsPage />} />
+          <Route path="parfumerie" element={<ParfumeriePage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="mentions-legales" element={<MentionsLegalesPage />} />
         </Route>
