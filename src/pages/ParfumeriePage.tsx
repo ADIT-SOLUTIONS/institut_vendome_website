@@ -3,6 +3,7 @@ import { useSEO } from '../hooks/useSEO'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import Dock from '../components/Dock'
+import Promotions from '../components/sections/Promotions'
 
 type Product = { slug: string; brand: string; name: string; height: number; altKey: DictKey }
 
@@ -61,6 +62,8 @@ export default function ParfumeriePage() {
             />
           </div>
         </section>
+
+        <Promotions />
 
         <section className="parf-section">
           <div className="container">

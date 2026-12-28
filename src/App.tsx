@@ -6,6 +6,7 @@ import NavBar from './components/NavBar'
 import Footer from './components/Footer'
 import Dock from './components/Dock'
 import Hero from './components/sections/Hero'
+import Promotions from './components/sections/Promotions'
 import BrandStrip from './components/sections/BrandStrip'
 import USPs from './components/sections/USPs'
 import Services from './components/sections/Services'
@@ -57,6 +58,7 @@ function HomePage() {
       <NavBar activePage="home" />
       <main>
         <Hero />
+        <Promotions showLink />
         <BrandStrip />
         <USPs />
         <Services />
