@@ -1638,7 +1638,11 @@ h1, h2, h3, h4 {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px;
 }
-.parf-brands li { padding: 18px 0; border-top: 1px solid var(--line-strong); font-size: 18px; font-weight: 500; }
+.parf-brands li {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
+  min-height: 116px; padding: 20px 0; border-top: 1px solid var(--line-strong);
+}
+.parf-brands img { height: auto; }
 .parf-brands small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
 .parf-address { font-style: normal; color: var(--ink); margin: 16px 0 28px; }
 .parf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
