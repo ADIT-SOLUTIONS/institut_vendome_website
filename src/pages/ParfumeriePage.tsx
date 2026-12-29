@@ -4,7 +4,7 @@ import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import Dock from '../components/Dock'
 import Promotions from '../components/sections/Promotions'
-import { MARQUES, logoSrc } from '../data/marques'
+import { MARQUES_GRILLE, logoSrc } from '../data/marques'
 
 // Flacons détourés sur fond blanc (1000 x 1000, WebP) dans public/images/parfumerie/flacons/,
 // d'après les photos de l'institut (site et page Facebook), détourage ChatGPT du 2026-12-29.
@@ -96,7 +96,7 @@ export default function ParfumeriePage() {
           <div className="container">
             <h2 className="section-title">{t('parf_brands_title')}</h2>
             <ul className="parf-brands">
-              {MARQUES.map((m) => (
+              {MARQUES_GRILLE.map((m) => (
                 <li key={m.logo}>
                   <img src={logoSrc(m)} width={m.width} height={m.height} loading="lazy" alt={m.name} />
                 </li>
