@@ -5,10 +5,10 @@ export type Promotion = {
   brand: string
   name: string
   kind: 'coffret' | 'parfum'
-  /** Prix normal en euros */
+  /** Prix normal en euros (barré) */
   basePrice: number
-  /** Réduction en euros : le prix promo est calculé automatiquement */
-  discount: number
+  /** Prix promo en euros : la réduction affichée est calculée automatiquement */
+  price: number
   image: string
   alt: Record<Lang, string>
   /** Dernier jour de la promotion (inclus), au format 'AAAA-MM-JJ' */
@@ -19,7 +19,7 @@ export type Promotion = {
 // - ajouter : copier un bloc { ... }, changer ses valeurs et mettre la photo
 //   (format 4:3, fond blanc, WebP) dans public/images/promotions/
 // - retirer : supprimer le bloc
-// - changer un prix : modifier basePrice ou discount
+// - changer un prix : modifier basePrice (prix normal) ou price (prix promo)
 // - date de fin (facultative) : ajouter endsOn: '2027-01-31', l'article disparaît le lendemain.
 //   Sans endsOn, l'article reste affiché jusqu'à son retrait et aucune date n'est indiquée
 // Seuls les 3 premiers articles encore valables sont affichés.
@@ -31,7 +31,7 @@ const PROMOTIONS: Promotion[] = [
     name: "L'Amour Lalique",
     kind: 'coffret',
     basePrice: 89,
-    discount: 25,
+    price: 25,
     image: '/images/promotions/lamour-lalique.webp',
     alt: {
       fr: "Coffret L'Amour Lalique : boîte blanche et or, flacon à pompon noir et tube de lait pour le corps rose",
@@ -44,7 +44,7 @@ const PROMOTIONS: Promotion[] = [
     name: 'MOD Blush',
     kind: 'coffret',
     basePrice: 59,
-    discount: 25,
+    price: 25,
     image: '/images/promotions/ariana-grande-mod-blush.webp',
     alt: {
       fr: 'Coffret MOD Blush d’Ariana Grande : boîte rose, flacon rose et vaporisateur de voyage rose',

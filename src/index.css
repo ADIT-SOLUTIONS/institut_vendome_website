@@ -872,37 +872,42 @@ h1, h2, h3, h4 {
 }
 
 /* ===== HOME: Brand strip ===== */
+/* Une case par logo ; le ruban avance d'une case à chaque étape (voir BrandStrip.tsx) */
 .brand-strip {
+  --cell: 220px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--bg-2);
-  padding: 28px 0;
+  padding: 30px 0;
   overflow: hidden;
 }
-.brand-strip .row {
+.brand-strip-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  gap: 80px;
-  align-items: center;
-  animation: marquee-scroll 34s linear infinite;
   width: max-content;
+  transform: translateX(calc(var(--i, 0) * var(--cell) * -1));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.brand-strip .row span {
-  font-family: var(--font-script);
-  font-style: italic;
-  font-size: 32px;
-  color: var(--ink-soft);
-  white-space: nowrap;
+.brand-strip-row.no-anim { transition: none; }
+.brand-strip-row li {
+  flex: 0 0 var(--cell);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
 }
-.brand-strip .row .sep {
-  font-size: 10px;
-  color: var(--accent);
-  letter-spacing: 0.4em;
-  font-family: var(--font-display);
-  font-style: normal;
+/* Taille d'affichage = attributs width et height de chaque logo, réduite si la case est trop étroite */
+.brand-strip-row img {
+  max-width: 100%;
+  height: auto;
+  opacity: 0.85;
 }
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@media (max-width: 640px) {
+  .brand-strip { --cell: 160px; padding: 24px 0; }
+  .brand-strip-row li { padding: 0 16px; }
 }
 
 /* ===== HOME: USPs ===== */
@@ -1614,12 +1619,37 @@ h1, h2, h3, h4 {
 @media (max-width: 880px) { .visit-inner { grid-template-columns: 1fr; } }
 
 /* ===== Parfumerie page ===== */
-/* .container already pads: avoid double side padding so the hero aligns with the sections */
-.page-hero:has(.parf-hero) { padding-left: 0; padding-right: 0; }
-.parf-hero { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; align-items: center; }
-/* The single word "Parfumerie" must fit its column and a 375px screen */
-.page-hero .parf-hero h1 { font-size: clamp(44px, 6vw, 72px); }
-.parf-hero-img { width: 100%; height: auto; border: 1px solid var(--line-strong); }
+/* Hero: the photo fills the whole width, the text sits on a dark gradient */
+.parf-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(460px, 72vh, 720px);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.parf-hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 40%;
+}
+.parf-hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--bg) 92%, transparent) 0%, color-mix(in oklab, var(--bg) 55%, transparent) 45%, color-mix(in oklab, var(--bg) 10%, transparent) 100%),
+    linear-gradient(to right, color-mix(in oklab, var(--bg) 60%, transparent) 0%, transparent 65%);
+}
+.parf-hero-text { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 64px; }
+.parf-hero .crumbs {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 20px;
+}
+.parf-hero h1 {
+  font-size: clamp(48px, 8vw, 104px);
+  font-weight: 500; line-height: 1.0; letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+.parf-hero .lede { margin-top: 20px; font-size: 19px; max-width: 48ch; color: var(--ink); }
 .parf-section { padding: 64px 0; border-bottom: 1px solid var(--line); }
 .parf-section:last-child { border-bottom: none; }
 .parf-section .section-title { margin: 0 0 32px; font-size: clamp(32px, 4vw, 48px); }
@@ -1634,26 +1664,33 @@ h1, h2, h3, h4 {
 .parf-img-la-nuit-tresor { object-position: center 55%; }
 .parf-products figcaption { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; }
 .parf-name { font-size: 18px; font-weight: 600; }
+/* Brands: airy grid without rules, logos centred in equal cells */
 .parf-brands {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
 }
 .parf-brands li {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
-  min-height: 116px; padding: 20px 0; border-top: 1px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 132px; padding: 24px;
+  background: var(--card); border-radius: 4px;
+  transition: background 0.3s ease;
 }
-.parf-brands img { height: auto; }
-.parf-brands small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.parf-brands li:hover { background: var(--card-strong); }
+.parf-brands img { max-width: 100%; height: auto; opacity: 0.9; transition: opacity 0.3s ease; }
+.parf-brands li:hover img { opacity: 1; }
 .parf-address { font-style: normal; color: var(--ink); margin: 16px 0 28px; }
 .parf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 880px) {
-  .parf-hero { grid-template-columns: 1fr; gap: 32px; }
   .parf-brands { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 640px) {
   .parf-section { padding: 48px 0; }
   .parf-products { grid-template-columns: 1fr; gap: 32px; }
-  .parf-brands { grid-template-columns: 1fr 1fr; }
+  .parf-brands { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .parf-brands li { min-height: 104px; padding: 18px; }
+  .parf-hero { min-height: 520px; }
+  .parf-hero-text { padding-bottom: 44px; }
+  .parf-hero .lede { font-size: 17px; }
   .parf-actions .btn { width: 100%; justify-content: center; }
 }
 
@@ -1663,7 +1700,16 @@ h1, h2, h3, h4 {
   clip-path: inset(50%); white-space: nowrap;
 }
 .promos { padding: 64px 0; border-bottom: 1px solid var(--line); }
-.promos .section-title { margin: 0 0 32px; font-size: clamp(32px, 4vw, 48px); }
+.promos-head { margin-bottom: 36px; }
+.promos .section-title { margin: 12px 0 0; font-size: clamp(40px, 5.5vw, 68px); }
+.promos .section-title em { color: var(--accent-2); padding-right: 0.08em; }
+.promo-media { position: relative; }
+.promo-badge {
+  position: absolute; top: 14px; left: 14px;
+  padding: 7px 12px; border-radius: 999px;
+  background: var(--accent); color: #fff;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+}
 .promos-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 .promos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .promos-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1672,7 +1718,7 @@ h1, h2, h3, h4 {
   border: 1px solid var(--line-strong); background: var(--card);
 }
 /* The photos have a white background: keep the whole image area white */
-.promo-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.promo-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
 .promo-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; }
 .promo-name { font-size: clamp(20px, 2.2vw, 26px); }
 .promo-kind { font-size: 14px; color: var(--ink-soft); }
@@ -1685,13 +1731,13 @@ h1, h2, h3, h4 {
 .promos-foot p { margin: 0; color: var(--ink-soft); font-size: 15px; }
 /* A single item is shown as a wide card: photo on the left, details on the right */
 .promos-1 .promo-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.promos-1 .promo-card img { height: 100%; }
+.promos-1 .promo-card .promo-media, .promos-1 .promo-card img { height: 100%; }
 .promos-1 .promo-body { justify-content: center; padding: 32px clamp(24px, 4vw, 56px); }
 .promos-1 .promo-prices { margin-top: 0; }
 @media (max-width: 880px) {
   .promos-3 { grid-template-columns: minmax(0, 1fr); }
   .promos-3 .promo-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .promos-3 .promo-card img { height: 100%; }
+  .promos-3 .promo-card .promo-media, .promos-3 .promo-card img { height: 100%; }
   .promos-3 .promo-body { justify-content: center; }
   .promos-3 .promo-prices { margin-top: 0; }
 }

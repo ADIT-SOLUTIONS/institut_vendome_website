@@ -1,28 +1,56 @@
-import { useApp } from '../../context'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { MARQUES } from '../../data/marques'
 
-const BRANDS = [
-  { name: 'Lancôme', type: 'parfumerie' as const },
-  { name: 'Azzaro', type: 'parfumerie' as const },
-  { name: 'Bentley', type: 'parfumerie' as const },
-  { name: 'Leonard', type: 'parfumerie' as const },
-  { name: 'Lalique', type: 'parfumerie' as const },
-  { name: 'Rochas', type: 'parfumerie' as const },
-  { name: 'Guinot', type: 'cabine' as const },
-]
+// Le bandeau avance d'un logo à la fois. La liste est affichée deux fois : arrivé au bout
+// de la première, il revient sans transition au début, ce qui ne se voit pas.
+const STEP_MS = 2600
 
 export default function BrandStrip() {
-  const { t } = useApp()
-  const doubled = [...BRANDS, ...BRANDS]
+  const [index, setIndex] = useState(0)
+  const [animate, setAnimate] = useState(true)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => {
+      setAnimate(true)
+      setIndex((i) => i + 1)
+    }, STEP_MS)
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  const onTransitionEnd = () => {
+    if (index >= MARQUES.length) {
+      setAnimate(false)
+      setIndex(0)
+    }
+  }
+
+  const items = [...MARQUES, ...MARQUES]
   return (
-    <section className="brand-strip" aria-label="Marques distribuées">
-      <div className="row">
-        {doubled.map((b, i) => (
-          <span key={i} style={{ display: 'contents' }}>
-            <span>{b.name}</span>
-            <span className="sep">— {b.type === 'parfumerie' ? t('brand_parfumerie') : t('brand_cabine')} —</span>
-          </span>
+    <section
+      className="brand-strip"
+      aria-label="Marques distribuées"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <ul
+        className={`brand-strip-row${animate ? '' : ' no-anim'}`}
+        style={{ '--i': index } as CSSProperties}
+        onTransitionEnd={onTransitionEnd}
+      >
+        {items.map((m, i) => (
+          <li key={i} aria-hidden={i >= MARQUES.length}>
+            <img
+              src={`/images/marques/${m.logo}.webp`}
+              width={m.width}
+              height={m.height}
+              loading="lazy"
+              alt={i < MARQUES.length ? m.name : ''}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

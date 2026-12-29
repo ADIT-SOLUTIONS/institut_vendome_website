@@ -65,8 +65,6 @@ const DICT = {
     svc_title_post: 'vers le bien-être.',
     svc_lede: "Chaque univers a sa propre cabine, son propre rythme, sa propre équipe. Nous les avons pensés pour qu'ils se complètent : commencez par un soin Guinot, finissez au jacuzzi avec une coupe à la main.",
     // Brand strip
-    brand_parfumerie: 'PARFUMERIE',
-    brand_cabine: 'EN CABINE',
     // Signature
     sig_eyebrow: 'En cabine',
     sig_title_pre: "L'expertise ",
@@ -142,7 +140,9 @@ const DICT = {
     svcp_title_post: 'une seule maison.',
     svcp_lede: "Coiffure, soins visage, onglerie, épilation, SPA, parfumerie. Choisissez votre porte d'entrée — vous repartirez probablement par une autre.",
     // Promotions
-    promo_title: 'En promotion',
+    promo_eyebrow: 'Parfumerie · offres du moment',
+    promo_title_pre: 'En ',
+    promo_title_em: 'promotion',
     promo_coffret: 'Coffret',
     promo_parfum: 'Parfum',
     promo_base: 'Prix de base',
@@ -162,7 +162,6 @@ const DICT = {
     parf_alt_idole: "Trois boîtes et un flacon Idôle Peach 'n Roses de Lancôme sur un présentoir",
     parf_alt_nuit: 'Flacon et boîtes La Nuit Trésor Rouge Drama de Lancôme, entourés de plumes et de bougies en forme de cœur',
     parf_brands_title: 'Nos marques',
-    parf_haircare: 'soins capillaires',
     parf_visit_title: 'Passez nous voir',
     parf_visit_text: "La sélection change. Pour un prix ou une disponibilité, appelez-nous ou passez à l'institut.",
     parf_address: 'Rue du Fort 24, 7780 Comines-Warneton',
@@ -266,8 +265,6 @@ const DICT = {
     svc_title_post: 'naar welzijn.',
     svc_lede: 'Elk domein heeft zijn eigen cabine, eigen ritme, eigen team. Ontworpen om elkaar aan te vullen: begin met een Guinot-behandeling, eindig in de jacuzzi met een glas in de hand.',
     // Brand strip
-    brand_parfumerie: 'PARFUMERIE',
-    brand_cabine: 'IN CABINE',
     // Signature
     sig_eyebrow: 'In de cabine',
     sig_title_pre: 'De expertise ',
@@ -343,7 +340,9 @@ const DICT = {
     svcp_title_post: 'één huis.',
     svcp_lede: "Kapsalon, gezichtsbehandelingen, nagelstudio, ontharing, SPA, parfumerie. Kies uw ingang — u vertrekt waarschijnlijk via een andere.",
     // Promotions
-    promo_title: 'In promotie',
+    promo_eyebrow: 'Parfumerie · aanbiedingen van het moment',
+    promo_title_pre: 'In ',
+    promo_title_em: 'promotie',
     promo_coffret: 'Geschenkset',
     promo_parfum: 'Parfum',
     promo_base: 'Basisprijs',
@@ -363,7 +362,6 @@ const DICT = {
     parf_alt_idole: "Drie doosjes en een flacon Idôle Peach 'n Roses van Lancôme op een displaymeubel",
     parf_alt_nuit: 'Flacon en doosjes La Nuit Trésor Rouge Drama van Lancôme, omringd door veren en hartvormige kaarsjes',
     parf_brands_title: 'Onze merken',
-    parf_haircare: 'haarverzorging',
     parf_visit_title: 'Kom langs',
     parf_visit_text: 'Het aanbod verandert. Bel ons of kom langs in het instituut voor de prijs of de beschikbaarheid.',
     parf_address: 'Rue du Fort 24, 7780 Komen-Waasten',

@@ -4,6 +4,7 @@ import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import Dock from '../components/Dock'
 import Promotions from '../components/sections/Promotions'
+import { MARQUES } from '../data/marques'
 
 type Product = { slug: string; brand: string; name: string; height: number; altKey: DictKey }
 
@@ -11,22 +12,6 @@ const PRODUCTS: Product[] = [
   { slug: 'alien-pulp', brand: 'Mugler', name: 'Alien Pulp', height: 750, altKey: 'parf_alt_alien' },
   { slug: 'idole-peach-n-roses', brand: 'Lancôme', name: "Idôle Peach 'n Roses", height: 750, altKey: 'parf_alt_idole' },
   { slug: 'la-nuit-tresor', brand: 'Lancôme', name: 'La Nuit Trésor Rouge Drama', height: 1333, altKey: 'parf_alt_nuit' },
-]
-
-// Logos blancs sur fond transparent, enregistrés à 3 fois leur taille d'affichage.
-const BRANDS = [
-  { name: 'Lancôme', logo: 'lancome', width: 122, height: 30 },
-  { name: 'Yves Saint Laurent', logo: 'yves-saint-laurent', width: 141, height: 25 },
-  { name: 'Mugler', logo: 'mugler', width: 112, height: 32 },
-  { name: 'Azzaro', logo: 'azzaro', width: 174, height: 21 },
-  { name: 'Lalique', logo: 'lalique', width: 131, height: 27 },
-  { name: 'Rochas', logo: 'rochas', width: 133, height: 27 },
-  { name: 'Lacoste', logo: 'lacoste', width: 155, height: 23 },
-  { name: 'Kate Spade', logo: 'kate-spade', width: 107, height: 53 },
-  { name: 'Ariana Grande', logo: 'ariana-grande', width: 200, height: 11 },
-  { name: 'Bentley', logo: 'bentley', width: 134, height: 42 },
-  { name: 'Leonard', logo: 'leonard', width: 144, height: 25 },
-  { name: 'Kérastase', logo: 'kerastase', width: 123, height: 29, noteKey: 'parf_haircare' as DictKey },
 ]
 
 const SEO = {
@@ -47,21 +32,19 @@ export default function ParfumeriePage() {
     <>
       <NavBar activePage="parfumerie" />
       <main>
-        <section className="page-hero">
-          <div className="glow-bg" />
-          <div className="container parf-hero">
-            <div>
-              <div className="crumbs">{t('parf_crumbs')}</div>
-              <h1>{t('parf_title')}</h1>
-              <p className="lede">{t('parf_lede')}</p>
-            </div>
-            <img
-              className="parf-hero-img"
-              src="/images/parfumerie/coffrets.webp"
-              width={1600}
-              height={900}
-              alt={t('parf_alt_coffrets')}
-            />
+        <section className="parf-hero">
+          <img
+            className="parf-hero-img"
+            src="/images/parfumerie/coffrets.webp"
+            width={1600}
+            height={900}
+            alt={t('parf_alt_coffrets')}
+          />
+          <div className="parf-hero-overlay" />
+          <div className="container parf-hero-text">
+            <div className="crumbs">{t('parf_crumbs')}</div>
+            <h1>{t('parf_title')}</h1>
+            <p className="lede">{t('parf_lede')}</p>
           </div>
         </section>
 
@@ -97,10 +80,9 @@ export default function ParfumeriePage() {
           <div className="container">
             <h2 className="section-title">{t('parf_brands_title')}</h2>
             <ul className="parf-brands">
-              {BRANDS.map((b) => (
-                <li key={b.logo}>
-                  <img src={`/images/marques/${b.logo}.webp`} width={b.width} height={b.height} loading="lazy" alt={b.name} />
-                  {b.noteKey && <small>{t(b.noteKey)}</small>}
+              {MARQUES.map((m) => (
+                <li key={m.logo}>
+                  <img src={`/images/marques/${m.logo}.webp`} width={m.width} height={m.height} loading="lazy" alt={m.name} />
                 </li>
               ))}
             </ul>

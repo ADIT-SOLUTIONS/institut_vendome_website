@@ -5,6 +5,10 @@ function formatPrice(euros: number): string {
   return `${Number.isInteger(euros) ? euros : euros.toFixed(2).replace('.', ',')} €`
 }
 
+function percentOff(basePrice: number, price: number): number {
+  return Math.round((1 - price / basePrice) * 100)
+}
+
 function formatDate(isoDate: string, lang: Lang): string {
   return new Intl.DateTimeFormat(`${lang}-BE`, {
     day: 'numeric',
@@ -22,11 +26,17 @@ export default function Promotions({ showLink = false }: { showLink?: boolean })
   return (
     <section className="promos" aria-labelledby="promos-title">
       <div className="container">
-        <h2 className="section-title" id="promos-title">{t('promo_title')}</h2>
+        <div className="promos-head">
+          <span className="eyebrow">{t('promo_eyebrow')}</span>
+          <h2 className="section-title" id="promos-title">{t('promo_title_pre')}<em>{t('promo_title_em')}</em></h2>
+        </div>
         <ul className={`promos-list promos-${items.length}`}>
           {items.map((p) => (
             <li key={p.id} className="promo-card">
-              <img src={p.image} width={1000} height={750} loading="lazy" alt={p.alt[lang]} />
+              <div className="promo-media">
+                <img src={p.image} width={1000} height={750} loading="lazy" alt={p.alt[lang]} />
+                <span className="promo-badge" aria-hidden="true">-{percentOff(p.basePrice, p.price)} %</span>
+              </div>
               <div className="promo-body">
                 <span className="eyebrow">{p.brand}</span>
                 <h3 className="promo-name">{p.name}</h3>
@@ -35,9 +45,9 @@ export default function Promotions({ showLink = false }: { showLink?: boolean })
                   <span className="sr-only">{t('promo_base')} </span>
                   <del>{formatPrice(p.basePrice)}</del>
                   <span className="sr-only"> {t('promo_price')} </span>
-                  <ins>{formatPrice((p.basePrice * 100 - p.discount * 100) / 100)}</ins>
+                  <ins>{formatPrice(p.price)}</ins>
                   <span className="sr-only"> {t('promo_saving')} </span>
-                  <span className="promo-saving">-{formatPrice(p.discount)}</span>
+                  <span className="promo-saving">-{formatPrice((p.basePrice * 100 - p.price * 100) / 100)}</span>
                 </p>
                 {p.endsOn && (
                   <p className="promo-end">
