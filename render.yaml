@@ -4,7 +4,5 @@ services:
     env: static
     buildCommand: npm install && npm run build
     staticPublishPath: ./out
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    # Pas de réécriture générale vers /index.html : chaque page a son propre fichier (prérendu au build) et une
+    # adresse inconnue doit répondre 404.

@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react'
 import { useApp, Lang } from '../../context'
 import { getActivePromotions } from '../../data/promotions'
+import { DATE_BUILD } from '../../seo'
 
 function formatPrice(euros: number): string {
   return `${Number.isInteger(euros) ? euros : euros.toFixed(2).replace('.', ',')} €`
@@ -20,7 +22,11 @@ function formatDate(isoDate: string, lang: Lang): string {
 
 export default function Promotions({ showLink = false }: { showLink?: boolean }) {
   const { t, lang } = useApp()
-  const items = getActivePromotions()
+  // Premier rendu à la date du build, comme la page prérendue ; puis à la date du jour, pour retirer une promotion
+  // terminée depuis le dernier déploiement.
+  const [jour, setJour] = useState(() => new Date(`${DATE_BUILD}T12:00:00Z`))
+  useEffect(() => setJour(new Date()), [])
+  const items = getActivePromotions(jour)
   if (items.length === 0) return null
 
   return (

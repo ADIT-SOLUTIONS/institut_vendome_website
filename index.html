@@ -1,92 +1,27 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-BE">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Titre, description, canonique, hreflang, partage et données structurées de chaque page : écrits au build
+         (src/seo.ts, plugin « pages-statiques » de vite.config.ts). -->
+    <!--tete-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Primary -->
-    <title>Institut Vendôme — Coiffure, SPA &amp; Soins Guinot · Comines</title>
-    <meta name="description" content="Institut multi-services à Comines : coiffure, soins visage Guinot, SPA avec champagne, onglerie, épilation laser, parfumerie. Ouvert mar–sam. Frontière France-Belgique." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://institut-vendome.be/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Institut Vendôme" />
-    <meta property="og:url" content="https://institut-vendome.be/" />
-    <meta property="og:title" content="Institut Vendôme — Coiffure, SPA &amp; Soins Guinot · Comines" />
-    <meta property="og:description" content="Institut multi-services à Comines : coiffure, soins visage Guinot, SPA avec champagne, onglerie, épilation laser, parfumerie. Ouvert mar–sam." />
-    <meta property="og:image" content="https://institut-vendome.be/institut_facade.webp" />
-    <meta property="og:image:width" content="720" />
-    <meta property="og:image:height" content="459" />
-    <meta property="og:locale" content="fr_BE" />
-    <meta property="og:locale:alternate" content="nl_BE" />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Institut Vendôme — Coiffure, SPA &amp; Soins Guinot · Comines" />
-    <meta name="twitter:description" content="Institut multi-services à Comines : coiffure, soins visage Guinot, SPA avec champagne, onglerie, épilation laser, parfumerie." />
-    <meta name="twitter:image" content="https://institut-vendome.be/institut_facade.webp" />
-
-    <!-- Geo / local -->
     <meta name="theme-color" content="#1a0d2e" />
     <meta name="geo.region" content="BE-WHT" />
     <meta name="geo.placename" content="Comines-Warneton" />
     <meta name="geo.position" content="50.7621;3.0077" />
     <meta name="ICBM" content="50.7621, 3.0077" />
 
-    <!-- LCP preload -->
-    <link rel="preload" as="image" href="/institut_facade.webp" fetchpriority="high" />
-
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- JSON-LD: LocalBusiness -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BeautySalon",
-      "name": "Institut Vendôme",
-      "description": "Institut multi-services à Comines : rajeunissement de la peau à l'acide hyaluronique, coiffure, soins visage Guinot, SPA avec champagne, onglerie, épilation, parfumerie, solarium.",
-      "url": "https://institut-vendome.be",
-      "telephone": "+3256555529",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Rue du Fort 24",
-        "addressLocality": "Comines-Warneton",
-        "postalCode": "7780",
-        "addressCountry": "BE"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 50.7621,
-        "longitude": 3.0077
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "08:30",
-          "closes": "19:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Saturday"],
-          "opens": "08:30",
-          "closes": "18:00"
-        }
-      ],
-      "priceRange": "€€",
-      "image": "https://institut-vendome.be/institut_facade.webp",
-      "hasMap": "https://maps.google.com/?q=Rue+du+Fort+24,+7780+Comines-Warneton",
-      "paymentAccepted": "Cash, Credit Card",
-      "currenciesAccepted": "EUR",
-      "sameAs": ["https://www.facebook.com/cominesvendome"]
-    }
-    </script>
+    <!-- Sans JavaScript, les blocs qui apparaissent au défilement restent visibles. -->
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-0B5B75gZYbYnEAnb0iO0u.js"></script>
@@ -96,7 +31,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--page--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -46,20 +46,9 @@ const SERVICES: Record<Lang, Service[]> = {
   ],
 }
 
-const SERVICES_SEO = {
-  fr: { title: 'Services — Coiffure, Soins, SPA, Onglerie | Institut Vendôme Comines', description: 'Découvrez les 6 univers de l\'Institut Vendôme à Comines : coiffure, soins visage Guinot, SPA & massages, onglerie, épilation, solarium climatisé.' },
-  nl: { title: 'Diensten — Kapsalon, Behandelingen, SPA, Nagelstudio | Institut Vendôme Komen', description: 'Ontdek de 6 domeinen van Institut Vendôme in Komen: kapsalon, Guinot gezichtsbehandelingen, SPA & massages, nagelstudio, ontharing, zonnebank.' },
-}
-
-const SERVICES_ALTERNATES = [
-  { hreflang: 'fr-BE', href: 'https://institut-vendome.be/fr/services' },
-  { hreflang: 'nl-BE', href: 'https://institut-vendome.be/nl/services' },
-  { hreflang: 'x-default', href: 'https://institut-vendome.be/fr/services' },
-]
-
 export default function ServicesPage() {
   const { t, lang } = useApp()
-  useSEO({ ...SERVICES_SEO[lang], canonical: `https://institut-vendome.be/${lang}/services`, alternates: SERVICES_ALTERNATES })
+  useSEO('services')
   const services = SERVICES[lang]
   return (
     <>

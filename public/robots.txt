@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://institut-vendome.be/sitemap.xml

@@ -148,20 +148,9 @@ Diensten van derden : Google Maps en Google Fonts kunnen eigen cookies of identi
   },
 }
 
-const LEGAL_SEO = {
-  fr: { title: 'Mentions légales & Confidentialité | Institut Vendôme', description: 'Informations légales, politique de confidentialité et cookies de l\'Institut Vendôme à Comines — Vendome SRL, BCE 0675.509.087.' },
-  nl: { title: 'Wettelijke vermeldingen & Privacy | Institut Vendôme', description: 'Wettelijke vermeldingen, privacyverklaring en cookiebeleid van Institut Vendôme in Komen — Vendome BV, KBO 0675.509.087.' },
-}
-
-const LEGAL_ALTERNATES = [
-  { hreflang: 'fr-BE', href: 'https://institut-vendome.be/fr/mentions-legales' },
-  { hreflang: 'nl-BE', href: 'https://institut-vendome.be/nl/mentions-legales' },
-  { hreflang: 'x-default', href: 'https://institut-vendome.be/fr/mentions-legales' },
-]
-
 export default function MentionsLegalesPage() {
   const { lang } = useApp()
-  useSEO({ ...LEGAL_SEO[lang], canonical: `https://institut-vendome.be/${lang}/mentions-legales`, alternates: LEGAL_ALTERNATES })
+  useSEO('mentions-legales')
   const c = CONTENT[lang]
 
   return (

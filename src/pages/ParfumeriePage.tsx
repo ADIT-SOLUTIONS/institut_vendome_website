@@ -31,20 +31,9 @@ const PRODUCTS: Product[] = [
     alt: { fr: "Flacon Hollister Feelin' Good, dégradé rouge et violet", nl: "Flacon Hollister Feelin' Good, verloop van rood naar paars" } },
 ]
 
-const SEO = {
-  fr: { title: 'Parfumerie à Comines : parfums et coffrets | Institut Vendôme', description: "Parfums et coffrets vendus à l'Institut Vendôme, Rue du Fort 24 à Comines : Lancôme, Yves Saint Laurent, Mugler, Azzaro et d'autres marques." },
-  nl: { title: 'Parfumerie in Komen: parfums en geschenksets | Institut Vendôme', description: 'Parfums en geschenksets te koop bij Institut Vendôme, Rue du Fort 24 in Komen: Lancôme, Yves Saint Laurent, Mugler, Azzaro en andere merken.' },
-}
-
-const ALTERNATES = [
-  { hreflang: 'fr-BE', href: 'https://institut-vendome.be/fr/parfumerie' },
-  { hreflang: 'nl-BE', href: 'https://institut-vendome.be/nl/parfumerie' },
-  { hreflang: 'x-default', href: 'https://institut-vendome.be/fr/parfumerie' },
-]
-
 export default function ParfumeriePage() {
   const { t, lang } = useApp()
-  useSEO({ ...SEO[lang], canonical: `https://institut-vendome.be/${lang}/parfumerie`, alternates: ALTERNATES })
+  useSEO('parfumerie')
   return (
     <>
       <NavBar activePage="parfumerie" />

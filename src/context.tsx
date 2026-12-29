@@ -412,9 +412,13 @@ interface AppContextType {
 export const AppContext = createContext<AppContextType | null>(null)
 
 export function AppProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
-  const [palette, setPaletteState] = useState<Palette>(
-    () => (localStorage.getItem('vd_palette') as Palette) || 'faithful'
-  )
+  // Palette par défaut au premier rendu, identique à la page prérendue au build ; le choix gardé est lu ensuite.
+  const [palette, setPaletteState] = useState<Palette>('faithful')
+
+  useEffect(() => {
+    const gardee = localStorage.getItem('vd_palette') as Palette | null
+    if (gardee) setPaletteState(gardee)
+  }, [])
 
   const setPalette = (p: Palette) => {
     setPaletteState(p)
@@ -424,7 +428,7 @@ export function AppProvider({ lang, children }: { lang: Lang; children: ReactNod
   const t = (key: DictKey): string => DICT[lang][key] ?? DICT['fr'][key]
 
   useEffect(() => {
-    document.documentElement.lang = lang
+    document.documentElement.lang = `${lang}-BE`
   }, [lang])
 
   useEffect(() => {
