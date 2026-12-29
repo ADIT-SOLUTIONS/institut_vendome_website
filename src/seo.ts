@@ -171,7 +171,7 @@ function commerce(lang: Lang): Record<string, unknown> {
       addressLocality: 'Comines-Warneton',
       addressCountry: 'BE',
     },
-    geo: { '@type': 'GeoCoordinates', latitude: 50.7621, longitude: 3.0077 },
+    geo: { '@type': 'GeoCoordinates', latitude: 50.76635, longitude: 3.00353 },
     hasMap: 'https://maps.google.com/?q=Rue+du+Fort+24,+7780+Comines-Warneton',
     openingHoursSpecification: [
       {

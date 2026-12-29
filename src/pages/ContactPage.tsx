@@ -47,7 +47,7 @@ export default function ContactPage() {
                     <div className="info-label">{t('cont_msg_label')}</div>
                     <a
                       className="info-value info-link"
-                      href="https://m.me/institutvendome"
+                      href="https://m.me/CominesVendome"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
