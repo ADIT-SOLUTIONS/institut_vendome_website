@@ -1,17 +1,34 @@
-import { useApp, DictKey } from '../context'
+import { useApp, Lang } from '../context'
 import { useSEO } from '../hooks/useSEO'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import Dock from '../components/Dock'
 import Promotions from '../components/sections/Promotions'
-import { MARQUES } from '../data/marques'
+import { MARQUES, logoSrc } from '../data/marques'
 
-type Product = { slug: string; brand: string; name: string; height: number; altKey: DictKey }
+// Flacons détourés sur fond blanc (1000 x 1000, WebP) dans public/images/parfumerie/flacons/,
+// d'après les photos de l'institut (site et page Facebook), détourage ChatGPT du 2026-12-29.
+// Garder un nombre pair, multiple de 4 de préférence : la grille fait 4, puis 2 colonnes.
+type Product = { slug: string; brand: string; name: string; alt: Record<Lang, string> }
 
 const PRODUCTS: Product[] = [
-  { slug: 'alien-pulp', brand: 'Mugler', name: 'Alien Pulp', height: 750, altKey: 'parf_alt_alien' },
-  { slug: 'idole-peach-n-roses', brand: 'Lancôme', name: "Idôle Peach 'n Roses", height: 750, altKey: 'parf_alt_idole' },
-  { slug: 'la-nuit-tresor', brand: 'Lancôme', name: 'La Nuit Trésor Rouge Drama', height: 1333, altKey: 'parf_alt_nuit' },
+  { slug: 'la-vie-est-belle', brand: 'Lancôme', name: 'La vie est belle',
+    alt: { fr: 'Flacon La vie est belle de Lancôme, jus doré et nœud gris pailleté', nl: 'Flacon La vie est belle van Lancôme, goudkleurig sap en grijze glitterstrik' } },
+  // Nom à confirmer avec l'institut : version au jus rouge de La vie est belle
+  { slug: 'la-vie-est-belle-rouge', brand: 'Lancôme', name: "La vie est belle L'Elixir",
+    alt: { fr: 'Flacon La vie est belle de Lancôme au jus rouge et nœud noir', nl: 'Flacon La vie est belle van Lancôme met rood sap en zwarte strik' } },
+  { slug: 'idole', brand: 'Lancôme', name: 'Idôle',
+    alt: { fr: 'Flacon rectangulaire Idôle de Lancôme, jus rose pâle', nl: 'Rechthoekige flacon Idôle van Lancôme, lichtroze sap' } },
+  { slug: 'idole-peach-n-roses', brand: 'Lancôme', name: "Idôle Peach 'n Roses",
+    alt: { fr: "Flacon Idôle Peach 'n Roses de Lancôme, jus orangé", nl: "Flacon Idôle Peach 'n Roses van Lancôme, oranje sap" } },
+  { slug: 'la-nuit-tresor', brand: 'Lancôme', name: 'La Nuit Trésor Rouge Drama',
+    alt: { fr: 'Flacon La Nuit Trésor Rouge Drama de Lancôme, rouge profond à facettes avec ruban rouge', nl: 'Flacon La Nuit Trésor Rouge Drama van Lancôme, dieprood met facetten en rood lint' } },
+  { slug: 'ferragamo-red-leather', brand: 'Ferragamo', name: 'Red Leather',
+    alt: { fr: 'Flacon Ferragamo Red Leather, verre fumé et plaque rouge', nl: 'Flacon Ferragamo Red Leather, donker glas en rode plaat' } },
+  { slug: 'canyon-rush', brand: 'Hollister', name: 'Canyon Rush',
+    alt: { fr: 'Flacon bleu Hollister Canyon Rush avec bouchon en bois', nl: 'Blauwe flacon Hollister Canyon Rush met houten dop' } },
+  { slug: 'feelin-good', brand: 'Hollister', name: "Feelin' Good",
+    alt: { fr: "Flacon Hollister Feelin' Good, dégradé rouge et violet", nl: "Flacon Hollister Feelin' Good, verloop van rood naar paars" } },
 ]
 
 const SEO = {
@@ -58,12 +75,11 @@ export default function ParfumeriePage() {
                 <li key={p.slug}>
                   <figure>
                     <img
-                      className={`parf-img-${p.slug}`}
-                      src={`/images/parfumerie/${p.slug}.webp`}
+                      src={`/images/parfumerie/flacons/${p.slug}.webp`}
                       width={1000}
-                      height={p.height}
+                      height={1000}
                       loading="lazy"
-                      alt={t(p.altKey)}
+                      alt={p.alt[lang]}
                     />
                     <figcaption>
                       <span className="eyebrow">{p.brand}</span>
@@ -76,13 +92,13 @@ export default function ParfumeriePage() {
           </div>
         </section>
 
-        <section className="parf-section">
+        <section className="parf-section parf-brands-section">
           <div className="container">
             <h2 className="section-title">{t('parf_brands_title')}</h2>
             <ul className="parf-brands">
               {MARQUES.map((m) => (
                 <li key={m.logo}>
-                  <img src={`/images/marques/${m.logo}.webp`} width={m.width} height={m.height} loading="lazy" alt={m.name} />
+                  <img src={logoSrc(m)} width={m.width} height={m.height} loading="lazy" alt={m.name} />
                 </li>
               ))}
             </ul>

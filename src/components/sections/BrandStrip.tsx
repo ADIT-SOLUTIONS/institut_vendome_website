@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { MARQUES } from '../../data/marques'
+import { MARQUES, logoSrc } from '../../data/marques'
 
 // Le bandeau avance d'un logo à la fois. La liste est affichée deux fois : arrivé au bout
 // de la première, il revient sans transition au début, ce qui ne se voit pas.
@@ -42,7 +42,7 @@ export default function BrandStrip() {
         {items.map((m, i) => (
           <li key={i} aria-hidden={i >= MARQUES.length}>
             <img
-              src={`/images/marques/${m.logo}.webp`}
+              src={logoSrc(m)}
               width={m.width}
               height={m.height}
               loading="lazy"

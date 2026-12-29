@@ -1655,38 +1655,50 @@ h1, h2, h3, h4 {
 .parf-section .section-title { margin: 0 0 32px; font-size: clamp(32px, 4vw, 48px); }
 .parf-products {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px;
 }
 .parf-products figure { margin: 0; }
-.parf-products img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.parf-img-alien-pulp { object-position: 24% center; }
-.parf-img-idole-peach-n-roses { object-position: center; }
-.parf-img-la-nuit-tresor { object-position: center 55%; }
+/* Packshots sur fond blanc : le flacon seul, comme dans les promotions */
+.parf-products img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; }
 .parf-products figcaption { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; }
 .parf-name { font-size: 18px; font-weight: 600; }
 /* Brands: airy grid without rules, logos centred in equal cells */
+/* Flex plutôt que grid : une dernière ligne incomplète reste centrée */
 .parf-brands {
+  --cols: 4; --gap: 16px;
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
+}
+/* Fond rose et violet derrière la section, cases translucides à fin contour */
+.parf-brands-section {
+  background:
+    radial-gradient(ellipse 70% 90% at 15% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%),
+    radial-gradient(ellipse 70% 90% at 90% 100%, color-mix(in oklab, var(--accent-3) 28%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
 }
 .parf-brands li {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   display: flex; align-items: center; justify-content: center;
   min-height: 132px; padding: 24px;
-  background: var(--card); border-radius: 4px;
-  transition: background 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
-.parf-brands li:hover { background: var(--card-strong); }
+.parf-brands li:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
 .parf-brands img { max-width: 100%; height: auto; opacity: 0.9; transition: opacity 0.3s ease; }
 .parf-brands li:hover img { opacity: 1; }
 .parf-address { font-style: normal; color: var(--ink); margin: 16px 0 28px; }
 .parf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 880px) {
-  .parf-brands { grid-template-columns: repeat(3, 1fr); }
+  .parf-brands { --cols: 3; }
+  .parf-products { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .parf-section { padding: 48px 0; }
-  .parf-products { grid-template-columns: 1fr; gap: 32px; }
-  .parf-brands { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .parf-products { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+  .parf-name { font-size: 16px; }
+  .parf-brands { --cols: 2; --gap: 10px; }
   .parf-brands li { min-height: 104px; padding: 18px; }
   .parf-hero { min-height: 520px; }
   .parf-hero-text { padding-bottom: 44px; }
